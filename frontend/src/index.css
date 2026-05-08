@@ -1,0 +1,108 @@
+:root {
+  /* Paleta */
+  --azul-electrico: #0066ff;
+  --azul-cielo: #00c2ff;
+  --azul-profundo: #0033aa;
+  --azul-noche: #061539;
+  --blanco: #ffffff;
+  --blanco-suave: #f5f9ff;
+  --gris-claro: #e8eef9;
+  --gris-medio: #8b9bb8;
+  --gris-texto: #2a3548;
+  --acento-amarillo: #ffd60a;
+  --acento-coral: #ff5c8a;
+  --exito: #00d68f;
+  --error: #ff4d6d;
+
+  /* Tipografía */
+  --fuente-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --fuente-mono: 'Space Grotesk', monospace;
+
+  /* Sombras y radios */
+  --radio-sm: 12px;
+  --radio-md: 18px;
+  --radio-lg: 28px;
+  --sombra-sm: 0 4px 12px rgba(0, 102, 255, 0.08);
+  --sombra-md: 0 12px 28px rgba(0, 102, 255, 0.15);
+  --sombra-lg: 0 20px 60px rgba(0, 102, 255, 0.25);
+  --sombra-glow: 0 0 40px rgba(0, 194, 255, 0.4);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  min-height: 100%;
+  height: 100%;
+}
+
+body {
+  font-family: var(--fuente-display);
+  font-size: 16px;
+  color: var(--gris-texto);
+  background: var(--blanco-suave);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overflow-x: hidden;
+}
+
+button {
+  font-family: inherit;
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: inherit;
+  font-size: inherit;
+}
+
+input, textarea {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+a { color: var(--azul-electrico); text-decoration: none; }
+
+/* Utilidades de animación */
+@keyframes flotar {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes pulso {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.05); opacity: 0.85; }
+}
+
+@keyframes brilloAnimado {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes entradaLateral {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes orbitar {
+  from { transform: rotate(0deg) translateX(120px) rotate(0deg); }
+  to { transform: rotate(360deg) translateX(120px) rotate(-360deg); }
+}
+
+@keyframes parpadeoNeon {
+  0%, 100% { box-shadow: 0 0 20px rgba(0, 194, 255, 0.6), 0 0 40px rgba(0, 102, 255, 0.4); }
+  50% { box-shadow: 0 0 30px rgba(0, 194, 255, 0.9), 0 0 60px rgba(0, 102, 255, 0.6); }
+}
+
+@keyframes escribiendo {
+  0%, 60%, 100% { transform: translateY(0); }
+  30% { transform: translateY(-6px); }
+}

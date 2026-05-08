@@ -1,0 +1,91 @@
+.nova-avatar {
+  position: relative;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, var(--azul-cielo), var(--azul-electrico) 60%, var(--azul-profundo));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  animation: parpadeoNeon 3s ease-in-out infinite;
+}
+
+.nova-avatar__nucleo {
+  position: relative;
+  width: 55%;
+  height: 30%;
+  display: flex;
+  gap: 12%;
+  align-items: center;
+  justify-content: center;
+}
+
+.nova-avatar__ojo {
+  width: 28%;
+  height: 100%;
+  background: var(--blanco);
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(255,255,255,0.8);
+  transition: transform 0.3s;
+}
+
+.nova-avatar.hablando .nova-avatar__ojo {
+  animation: escribiendo 0.8s ease-in-out infinite;
+}
+.nova-avatar.hablando .nova-avatar__ojo--der {
+  animation-delay: 0.2s;
+}
+
+.nova-avatar__anillo {
+  position: absolute;
+  inset: -8%;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.4);
+  pointer-events: none;
+}
+
+.nova-avatar__anillo--1 {
+  animation: pulso 2s ease-in-out infinite;
+}
+
+.nova-avatar__anillo--2 {
+  inset: -16%;
+  border-color: rgba(0, 194, 255, 0.3);
+  animation: pulso 2.5s ease-in-out infinite;
+  animation-delay: 0.5s;
+}
+
+.nova-avatar__particulas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.nova-avatar__particulas span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--acento-amarillo);
+  box-shadow: 0 0 8px var(--acento-amarillo);
+  animation: orbitar 6s linear infinite;
+}
+.nova-avatar__particulas span:nth-child(2) {
+  background: var(--acento-coral);
+  box-shadow: 0 0 8px var(--acento-coral);
+  animation-duration: 8s;
+  animation-delay: -2s;
+}
+.nova-avatar__particulas span:nth-child(3) {
+  background: var(--azul-cielo);
+  box-shadow: 0 0 8px var(--azul-cielo);
+  animation-duration: 10s;
+  animation-delay: -4s;
+}
+.nova-avatar__particulas span:nth-child(4) {
+  background: var(--blanco);
+  box-shadow: 0 0 8px var(--blanco);
+  animation-duration: 7s;
+  animation-delay: -6s;
+}
