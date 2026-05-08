@@ -5,11 +5,12 @@ import { mapaPersonalidades, mapaNiveles, mapaObjetivos } from '../services/opci
 import './Chat.css';
 
 const SUGERENCIAS = [
-  '¿Cómo estás?',
-  '¿Quién eres?',
-  '¿Cómo funciona la IA?',
-  'Dame una idea innovadora',
-  '¿Qué carrera elegir?'
+  '¿Quién es el presidente de Bolivia?',
+  '¿Cuántos departamentos tiene Bolivia?',
+  '¿Qué materias hay en el V semestre?',
+  '¿Cuáles son las optativas?',
+  'Háblame de UNICEN',
+  '¿Cómo funciona la IA?'
 ];
 
 export default function Chat() {

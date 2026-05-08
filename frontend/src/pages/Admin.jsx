@@ -20,14 +20,17 @@ export default function Admin() {
       const [r, c] = await Promise.all([api.resumenVotos(), api.obtenerConfig()]);
       setResumen(r);
       setConfig(c);
-      if (!borrador) {
-        setBorrador({
+      // Usamos el callback de setBorrador para leer el valor REAL actual
+      // (no la versión "congelada" del closure del setInterval).
+      setBorrador((actual) => {
+        if (actual) return actual; // ya fue inicializado, NO tocar
+        return {
           personalidad: c.personalidad,
           nivel: c.nivel,
           objetivo: c.objetivo,
           reglas: c.reglas || []
-        });
-      }
+        };
+      });
     } catch (e) { console.error(e); }
   };
 

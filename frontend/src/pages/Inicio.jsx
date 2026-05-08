@@ -5,9 +5,21 @@ import { api } from '../services/api';
 import { mapaPersonalidades, mapaNiveles, mapaObjetivos, mapaReglas } from '../services/opciones';
 import './Inicio.css';
 
+const PLAN_ESTUDIOS = [
+  { num: 'I',    materias: ['Análisis Diferencial e Integral', 'Estructuras Lógicas Básicas', 'Inglés I', 'Programación I', 'Tecnología de Computadores', 'Electiva'] },
+  { num: 'II',   materias: ['Análisis Cuantitativos de Datos', 'Inglés II', 'Programación II', 'Redes de Ordenadores', 'Sistemas de Información', 'Electiva'] },
+  { num: 'III',  materias: ['Estructura de Datos', 'Fundamentos de Inteligencia Artificial', 'Inglés III', 'Metodologías Ágiles', 'Sistemas Operativos', 'Electiva'] },
+  { num: 'IV',   materias: ['Base de Datos', 'Desarrollo de Software', 'Inteligencia Artificial Generativa', 'Paradigma y Arquitectura de Programación', 'Programación Web Básica', 'Sistemas Operativos Avanzados'] },
+  { num: 'V',    materias: ['Base de Datos Avanzados', 'Calidad y Verificación del Software', 'Machine Learning', 'Programación Web (Back End)', 'Taller de Servidores', 'Optativa'] },
+  { num: 'VI',   materias: ['Cloud Computing', 'Gestión Efectiva de Software', 'Programación Web Avanzada (Front End)', 'Redes Neuronales Artificiales', 'Taller de Base de Datos NOSQL', 'Optativa'] },
+  { num: 'VII',  materias: ['Aprendizaje por Refuerzo', 'Big Data - Análisis Predictivo y Minería de Datos', 'Desarrollo de Aplicaciones Móviles', 'Seguridad y Auditoría en los Sistemas de Información', 'Sistemas Distribuidos', 'Optativa'] },
+  { num: 'VIII', materias: ['Calidad de Software de Aplicaciones Móviles', 'Interacción Persona-Ordenador', 'Prácticas y Herramientas de DevOps', 'Procesamiento del Lenguaje Natural', 'Tecnologías Emergentes', 'Seminario de Grado'] }
+];
+
 export default function Inicio() {
   const [config, setConfig] = useState(null);
   const [cargando, setCargando] = useState(true);
+  const [semestreAbierto, setSemestreAbierto] = useState(null);
 
   useEffect(() => {
     let interval;
@@ -22,15 +34,23 @@ export default function Inicio() {
       }
     };
     cargar();
-    interval = setInterval(cargar, 5000); // refresca cada 5s para ver cambios en vivo
+    interval = setInterval(cargar, 5000);
     return () => clearInterval(interval);
   }, []);
 
   return (
     <div className="inicio">
       <section className="inicio__hero">
-        <div className="inicio__avatar-wrap">
-          <NovaAvatar size={120} hablando />
+        <div className="inicio__hero-figuras">
+          <div className="inicio__avatar-wrap">
+            <NovaAvatar size={110} hablando />
+            <span className="inicio__hero-tag">NOVA</span>
+          </div>
+          <div className="inicio__union">×</div>
+          <div className="inicio__unicen-wrap">
+            <img src="/unicen-logo.png" alt="Logo UNICEN" className="inicio__unicen-logo" />
+            <span className="inicio__hero-tag">UNICEN</span>
+          </div>
         </div>
         <div className="inicio__intro">
           <span className="inicio__badge">⚡ EN VIVO</span>
@@ -38,7 +58,7 @@ export default function Inicio() {
             Hola, soy <span className="inicio__nombre">NOVA</span>
           </h1>
           <p className="inicio__lema">
-            Una IA en construcción. Todavía necesito que <strong>ustedes</strong> me ayuden a mejorar.
+            Una IA en construcción presentada por <strong>UNICEN</strong>. Todavía necesito que <strong>ustedes</strong> me ayuden a mejorar.
           </p>
         </div>
       </section>
@@ -54,7 +74,7 @@ export default function Inicio() {
           <div className="inicio__paso-num">1</div>
           <div>
             <h3>Conoce a NOVA</h3>
-            <p>Es una IA con personalidad simple. Pruébala con preguntas básicas.</p>
+            <p>Es una IA con personalidad simple. Pruébala con preguntas básicas sobre Bolivia o UNICEN.</p>
           </div>
         </div>
         <div className="inicio__paso">
@@ -111,6 +131,52 @@ export default function Inicio() {
             </div>
           </div>
         )}
+      </section>
+
+      <section className="inicio__sugerencias">
+        <h2 className="inicio__h2">💬 Pruébalo: pregúntale a NOVA</h2>
+        <p className="inicio__sub">NOVA tiene cargados datos actuales de Bolivia y el plan completo de UNICEN.</p>
+        <div className="inicio__chips-pregunta">
+          <span>"¿Quién es el presidente de Bolivia?"</span>
+          <span>"¿Cuántos departamentos tiene Bolivia?"</span>
+          <span>"¿Qué materias hay en el V semestre?"</span>
+          <span>"¿Cuáles son las optativas?"</span>
+          <span>"¿Cuál es la capital de Bolivia?"</span>
+          <span>"Háblame de UNICEN"</span>
+        </div>
+      </section>
+
+      <section className="inicio__plan">
+        <div className="inicio__plan-head">
+          <img src="/unicen-logo.png" alt="UNICEN" />
+          <div>
+            <h2>🎓 Licenciatura en Innovación Digital e IA</h2>
+            <p>UNICEN · Resolución Ministerial N° 0608 · 8 semestres</p>
+          </div>
+        </div>
+        <div className="inicio__plan-grid">
+          {PLAN_ESTUDIOS.map((sem) => (
+            <button
+              key={sem.num}
+              className={`semestre ${semestreAbierto === sem.num ? 'semestre--abierto' : ''}`}
+              onClick={() => setSemestreAbierto(semestreAbierto === sem.num ? null : sem.num)}
+            >
+              <div className="semestre__head">
+                <span className="semestre__num">{sem.num}</span>
+                <span className="semestre__label">Semestre</span>
+                <span className="semestre__count">{sem.materias.length} materias</span>
+              </div>
+              {semestreAbierto === sem.num && (
+                <ul className="semestre__lista">
+                  {sem.materias.map((m) => <li key={m}>📘 {m}</li>)}
+                </ul>
+              )}
+            </button>
+          ))}
+        </div>
+        <div className="inicio__sedes">
+          <strong>📍 Sedes:</strong> Cochabamba · La Paz · Santa Cruz
+        </div>
       </section>
 
       <section className="inicio__cta">
